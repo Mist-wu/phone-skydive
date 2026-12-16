@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Skydive Phone</title>
+    <link rel="stylesheet" href="/panel.css" />
+  </head>
+  <body>
+    <main>
+      <div id="device">
+        <div id="empty">
+          <svg viewBox="0 0 48 48" aria-hidden="true">
+            <rect x="4" y="6" width="29" height="24" rx="5" />
+            <rect x="15" y="17" width="29" height="24" rx="5" fill="var(--screen)" />
+          </svg>
+          <strong>Screen Mirroring</strong>
+          <p>Open Control Center and choose <b>Skydive Phone</b>.</p>
+        </div>
+        <img id="screen" hidden draggable="false" alt="Live iPhone preview" />
+        <canvas id="trace" aria-hidden="true"></canvas>
+      </div>
+
+      <section aria-label="Phone controls">
+        <h1>
+          <svg viewBox="0 0 36 36" aria-hidden="true" fill="currentColor" stroke="none">
+            <path d="M2 6 17 10 32 3 19 17Z" />
+            <path d="m5 15 14 6L34 8 18 33Z" />
+          </svg>
+          Skydive Phone
+        </h1>
+        <div class="connections">
+          <span id="bluetooth">Bluetooth</span><span id="airplay">AirPlay</span>
+        </div>
+        <div class="composer">
+          <textarea
+            id="goal"
+            placeholder="What should your iPhone do?"
+            aria-label="Instruction"
+            maxlength="600"
+            rows="3"
+          ></textarea>
+          <div class="tools">
+            <button id="voice" disabled>
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M3 10v4m4.5-9v14M12 2v20m4.5-15v10M21 9v6" /></svg
+              >Voice
+            </button>
+            <button id="stop" hidden title="Stop (Esc)" aria-keyshortcuts="Escape">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <rect x="5" y="5" width="14" height="14" rx="2" fill="currentColor" /></svg
+              >Stop
+            </button>
+            <meter
+              id="level"
+              hidden
+              aria-label="Microphone level"
+              min="0"
+              max="1"
+              value="0"
+            ></meter>
+            <button
+              id="send"
+              disabled
+              title="Run (⌘ Enter)"
+              aria-keyshortcuts="Meta+Enter Control+Enter"
+            >
+              <span id="verb">Run</span>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7" /></svg>
+            </button>
+          </div>
+        </div>
+        <div class="status">
+          <p id="msg" role="status">Connecting…</p>
+          <details id="options">
+            <summary>Options</summary>
+            <div class="settings">
+              <label><input type="checkbox" id="auto" checked /> Run actions automatically</label>
+              <label><input type="checkbox" id="step" /> Stop after one action</label>
+              <label><input type="checkbox" id="direct" /> Type directly on iPhone</label>
+              <p>
+                Automatic actions can replace your Mac clipboard. Direct typing sends the text to
+                the focused field.
+              </p>
+              <ul id="history" aria-label="Recent actions"></ul>
+            </div>
+          </details>
+        </div>
+        <div id="check" hidden><button id="confirm">Confirm</button></div>
+        <p id="caption">Click, hold, drag or scroll on the preview.</p>
+        <p class="privacy">
+          Run shares your screen. Voice keeps your screen and mic live in the background until you
+          stop.
+        </p>
+      </section>
+    </main>
+    <script src="/panel.js"></script>
+  </body>
+</html>
